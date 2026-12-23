@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assertgate.dev/schemas/handoff.schema.json",
+  "title": "AssertGate Run Handoff",
+  "description": "Layer 2 -> Layer 1 structured output carrying verdicts, claim-checked evidence, procedure steps, side effects, and proposed lessons.",
+  "type": "object",
+  "required": ["schema", "runId", "status", "at", "summary", "claims"],
+  "properties": {
+    "schema": {
+      "const": "assertgate-handoff.v1"
+    },
+    "runId": { "type": "string" },
+    "status": {
+      "type": "string",
+      "enum": ["done", "blocked"]
+    },
+    "at": { "type": "string", "format": "date-time" },
+    "target": {
+      "type": "object",
+      "properties": {
+        "baseUrl": { "type": "string" },
+        "apiBaseUrl": { "type": "string" },
+        "observedBuild": { "type": "string" }
+      }
+    },
+    "summary": { "type": "string" },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scope", "result", "observed", "evidence"],
+        "properties": {
+          "scope": { "type": "string" },
+          "result": {
+            "type": "string",
+            "enum": ["pass", "fail", "deviation", "not_testable"]
+          },
+          "observed": { "type": "string" },
+          "note": { "type": "string" },
+          "observedCheck": {
+            "type": "string",
+            "enum": ["ok", "unchecked", "mismatch"]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "path", "sha256"],
+              "properties": {
+                "id": { "type": "string" },
+                "path": { "type": "string" },
+                "sha256": { "type": "string" },
+                "claim": { "type": "string" },
+                "check": { "type": "object" },
+                "snapshot": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "untested": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "questions": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sideEffects": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "lessonsProposed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "match", "lesson"],
+        "properties": {
+          "id": { "type": "string" },
+          "match": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "lesson": { "type": "string" }
+        }
+      }
+    },
+    "claimCheck": {
+      "type": "object",
+      "properties": {
+        "mismatches": { "type": "integer" },
+        "unchecked": { "type": "integer" },
+        "warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "procedure": {
+      "type": "object",
+      "properties": {
+        "steps": { "type": "array" },
+        "beforePlan": { "type": "array" },
+        "afterPlan": { "type": "array" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

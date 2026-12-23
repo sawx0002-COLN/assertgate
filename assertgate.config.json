@@ -1,0 +1,24 @@
+{
+  "runsDir": "./runs",
+  "stateDir": "./.assertgate/runs",
+  "evidenceDir": "./.assertgate/evidence",
+  "lessonsFile": "./lessons.yaml",
+  "testfilesDir": "./testfiles",
+  "helpersFile": "./app-helpers.mjs",
+  "allowedOrigins": [
+    "http://127.0.0.1:4173",
+    "http://localhost:4173"
+  ],
+  "browser": {
+    "headless": true,
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "timeoutMs": 30000,
+    "scriptTimeoutMs": 300000,
+    "popupWaitMs": 10000,
+    "claimCheck": true,
+    "trace": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "assertgate-brief.v1",
+  "runId": "DEMO-1",
+  "title": "Verify expense approval workflow and approved total calculation",
+  "goal": "Verify sign-in, keyup search filter, native-confirm approval of Train Fare, and exact cents calculation in Total Approved.",
+  "lane": "standard",
+  "target": {
+    "baseUrl": "http://127.0.0.1:4173",
+    "apiBaseUrl": "http://127.0.0.1:4173",
+    "expectedBuild": "1.2.0-demo",
+    "reason": "Local AssertGate demo sandbox"
+  },
+  "inScope": [
+    "S1 Sign in as approver: dashboard displays \"Welcome, Jordan Approver\" and lists 3 seeded expenses",
+    "S2 Filter expenses by typing \"Train\": only \"Train Fare\" ($68.50) remains visible",
+    "S3 Approve \"Train Fare\" and accept the confirm dialog: row status changes to \"approved\" and persists in /api/expenses",
+    "S4 Approved total reflects exact cents: Total Approved equals $198.40 ($129.90 + $68.50)"
+  ],
+  "outOfScope": [
+    "Creating new expenses or uploading receipts"
+  ],
+  "fixtures": [
+    "Seeded expenses on demo-app: #1 Conference Ticket ($450.00, pending), #2 Keyboard Replacement ($129.90, approved), #3 Train Fare ($68.50, pending)"
+  ],
+  "notes": [
+    "Check /api/version via api_get to record observedBuild.",
+    "Use app.login('approver') inside browser_script.",
+    "Report exact numbers seen on screen — do not round or assume."
+  ],
+  "credentials": {
+    "approver": {
+      "username": "approver",
+      "password": "demo123"
+    },
+    "analyst": {
+      "username": "analyst",
+      "password": "demo123"
+    }
+  }
+}

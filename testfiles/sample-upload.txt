@@ -1,0 +1,3 @@
+Sample receipt text attachment for upload testing.
+Item: Team Lunch
+Amount: 42.50

@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "assertgate": {
+      "command": "node",
+      "args": ["./src/mcp/server.mjs"],
+      "env": {
+        "ASSERTGATE_CONFIG": "./assertgate.config.json"
+      }
+    }
+  }
+}

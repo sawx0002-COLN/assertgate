@@ -1,0 +1,38 @@
+{
+  "name": "assertgate",
+  "version": "0.1.0",
+  "description": "Two-layer AI-assisted QA engine: Lead/Auditor briefs and verifies while a sandboxed Playwright MCP executor captures claim-checked proof.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "assertgate": "./src/cli/assertgate.mjs",
+    "assertgate-mcp": "./src/mcp/server.mjs"
+  },
+  "scripts": {
+    "mcp": "node src/mcp/server.mjs",
+    "demo": "node demo-app/server.mjs",
+    "watch": "node src/cli/watch.mjs",
+    "evidence": "node src/cli/evidence-table.mjs",
+    "report": "node src/cli/report.mjs",
+    "init": "node src/cli/init.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "playwright": "^1.61.1",
+    "yaml": "^2.7.0"
+  },
+  "keywords": [
+    "qa",
+    "testing",
+    "ai-testing",
+    "mcp",
+    "playwright",
+    "two-layer",
+    "agentic-qa",
+    "evidence"
+  ]
+}

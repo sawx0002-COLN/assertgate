@@ -1,0 +1,16 @@
+# AssertGate Executor Lessons
+# Durable traps promoted by Layer 1 (Lead/Auditor) after auditing runs.
+# When a lesson's `match` tokens appear in the active URL or route, the MCP server
+# injects it automatically into Layer 2's tool results.
+
+lessons:
+  - id: demo-filter-needs-typing
+    match:
+      - "/expenses"
+      - "demo"
+    lesson: "The search filter on /expenses reacts to keyup events; use type() instead of fill() if instant fill does not narrow the list."
+
+  - id: demo-approve-confirm
+    match:
+      - "/expenses"
+    lesson: "Clicking Approve opens a native browser confirm() dialog. Announce it with expectDialog('accept') or dialog: 'accept' before clicking."

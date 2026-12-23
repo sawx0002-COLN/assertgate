@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://assertgate.dev/schemas/brief.schema.json",
+  "title": "AssertGate Test Brief",
+  "description": "Layer 1 -> Layer 2 contract defining scope, target, fixtures, and acceptance claims for a single QA run.",
+  "type": "object",
+  "required": ["schema", "runId", "goal", "target", "inScope"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "assertgate-brief.v1"
+    },
+    "runId": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9._-]+$",
+      "description": "Unique identifier for this run (e.g., ISSUE-42 or DEMO-1)."
+    },
+    "title": {
+      "type": "string",
+      "description": "Short human-readable summary of the change or bug under test."
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "description": "One-sentence test objective."
+    },
+    "lane": {
+      "type": "string",
+      "enum": ["quick_repro", "standard", "deep", "regression"],
+      "default": "standard"
+    },
+    "target": {
+      "type": "object",
+      "required": ["baseUrl"],
+      "additionalProperties": false,
+      "properties": {
+        "baseUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Authorized target base URL. Must match allowedOrigins in assertgate.config.json."
+        },
+        "apiBaseUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional read-only API base URL for backend readback via api_get."
+        },
+        "expectedBuild": {
+          "type": "string",
+          "description": "Expected version, commit, or build tag under test."
+        },
+        "reason": {
+          "type": "string",
+          "description": "Why this environment was selected."
+        }
+      }
+    },
+    "screen": {
+      "description": "Optional display profile (e.g. '1366x768@125%' or { width, height, scale }).",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": ["width", "height"],
+          "properties": {
+            "width": { "type": "integer", "minimum": 320 },
+            "height": { "type": "integer", "minimum": 320 },
+            "scale": { "type": "number", "minimum": 0.5, "maximum": 4 }
+          }
+        }
+      ]
+    },
+    "inScope": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^S\\d+[a-z]?\\b",
+        "description": "Each claim must start with an explicit north-star ID (e.g. 'S1 Login succeeds: dashboard shows Welcome')."
+      }
+    },
+    "outOfScope": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "fixtures": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Pre-created test data prepared by Layer 1 before starting Layer 2.",
+      "default": []
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Known quirks, test accounts/roles, and hints for Layer 2.",
+      "default": []
+    },
+    "credentials": {
+      "type": "object",
+      "description": "Optional role-to-credential map for local/staging test accounts (never commit real secrets).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "username": { "type": "string" },
+          "password": { "type": "string" }
+        }
+      }
+    }
+  }
+}

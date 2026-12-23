@@ -1,0 +1,12 @@
+node_modules/
+package-lock.json
+.assertgate/
+runs/*/handoff.json
+runs/*/report.md
+runs/*/audit.md
+runs/*/steer.md
+runs/*/executor-log.txt
+runs/*/screenshots/
+*.log
+.DS_Store
+Thumbs.db
